@@ -9,6 +9,9 @@ __pycache__/
 # Streamlit secrets (will appear at deploy time)
 .streamlit/secrets.toml
 
+# Personal notes (schedule etc.) — never commit
+*.local.md
+
 # Local Claude Code settings
 .claude/settings.local.json
 
