@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Streamlit secrets (will appear at deploy time)
+.streamlit/secrets.toml
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# OS / IDE
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
