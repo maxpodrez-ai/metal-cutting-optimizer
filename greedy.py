@@ -1,27 +1,23 @@
 STOCK_LENGTH = 6000 # длина заготовки, мм
-PARTS = {1300: 6, 1900: 6, 3200: 6} #длина детали, мм: количество
-bars = []
-waste = 0
-total = 0
-used = []
+ORDER = {1300: 6, 1900: 6, 3200: 6} #длина детали, мм: количество
+parts = []
+remaining = []
 
-for length, count in PARTS.items():
-    for i in range(count):
-        bars.append(length)
-        total += length
-print(bars)
+for length, count in ORDER.items():
+    for _ in range(count):
+        parts.append(length)
+print(parts)
 
-for i in range(len(bars)):
-    k = 0
-    for j in range(len(used)):
-        if bars[i] <= used[j]:
-            used[j] -= bars[i]
-            k = 1
+for part in parts:
+    found = False
+    for _ in range(len(remaining)):
+        if part <= remaining[_]:
+            remaining[_] -= part
+            found = True
             break
-    if k == 0:
-        used.append(STOCK_LENGTH - bars[i])
+    if not found:
+        remaining.append(STOCK_LENGTH - part)
 
-for i in range(len(used)):
-    waste += used[i]
-
-print ('Number of Stocks: ', len(used), 'Wasted metal: ', waste, 'Percentage of wasted to used: ', round((waste / len(used) / STOCK_LENGTH * 100),2),'%')
+waste = sum(remaining)
+waste_pst = round(waste / len(remaining) / STOCK_LENGTH * 100, 2)
+print (f'Number of Stocks: {len(remaining)} | Wasted metal: {waste} | Percentage of wasted to stock: {waste_pst}%')
