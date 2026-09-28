@@ -21,8 +21,22 @@ def first_fit(parts, stock_length):
             remaining.append(stock_length - part)
     return remaining
 
+def next_fit(parts, stock_length):
+    remaining = []
+    for part in parts:
+        if remaining == []:
+            remaining.append(stock_length - part)
+        else:
+            if part <= remaining[len(remaining) - 1]:
+                remaining[len(remaining) - 1] -= part
+            else:
+                remaining.append(stock_length - part)
+    return remaining
+
 parts = expand_order(ORDER)
 remaining = first_fit(parts, STOCK_LENGTH)
 waste = sum(remaining)
 waste_pst = round(waste / len(remaining) / STOCK_LENGTH * 100, 2)
 print (f'Number of Stocks: {len(remaining)} | Wasted metal: {waste} | Percentage of wasted to stock: {waste_pst}%')
+print (f'Next Fit: {len(next_fit(parts, STOCK_LENGTH))}, {sum(next_fit(parts, STOCK_LENGTH))}')
+print (f'FFD: {len(first_fit(sorted(parts, reverse = True), STOCK_LENGTH))}, {sum((first_fit(sorted(parts, reverse = True), STOCK_LENGTH)))}')
