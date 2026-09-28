@@ -10,8 +10,7 @@ def expand_order(order):
     return parts
 
 def lower_bound(parts, stock_length):
-    x = math.ceil(sum(parts) / stock_length)
-    return x
+    return math.ceil(sum(parts) / stock_length)
 
 def first_fit(parts, stock_length):
     remaining = []
@@ -29,19 +28,20 @@ def first_fit(parts, stock_length):
 def next_fit(parts, stock_length):
     remaining = []
     for part in parts:
-        if remaining == [] or part >= remaining[-1]:
+        if not remaining or part > remaining[-1]:
             remaining.append(stock_length - part)
         else:
-           remaining[-1] -= part
+            remaining[-1] -= part
     return remaining
 
-def print_row(title, function, stock_length):
-    waste = sum(function)
-    waste_pst = round(waste / len(function) / STOCK_LENGTH * 100, 2)
-    print(f'{title:<10}  {len(function):<4}  {waste:<10}  {waste_pst:>0}')
+def print_row(title, remaining, stock_length):
+    waste = sum(remaining)
+    waste_pst = round(waste / len(remaining) / stock_length * 100, 2)
+    print(f'{title:<10}  {len(remaining):<4}  {waste:<10}  {waste_pst:>8.1f}')
 
 parts = expand_order(ORDER)
-print(f'{'Method':<10}  {'Bars':<4}  {'Waste, mm':<10}  {'Waste, %':>0}')
+print(f'{'Method':<10}  {'Bars':<4}  {'Waste, mm':<10}  {'Waste, %':>8}')
 print_row('Next Fit:',next_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
 print_row('First Fit:',first_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
 print_row('FFD:',first_fit(sorted(parts, reverse = True), STOCK_LENGTH), STOCK_LENGTH)
+print ('Minimal quantity of stocks based on used material:', lower_bound(parts, STOCK_LENGTH))
