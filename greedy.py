@@ -9,6 +9,10 @@ def expand_order(order):
             parts.append(length)
     return parts
 
+def lower_bound(parts, stock_length):
+    x = math.ceil(sum(parts) / stock_length)
+    return x
+
 def first_fit(parts, stock_length):
     remaining = []
     for part in parts:
@@ -25,26 +29,19 @@ def first_fit(parts, stock_length):
 def next_fit(parts, stock_length):
     remaining = []
     for part in parts:
-        if remaining == []:
+        if remaining == [] or part >= remaining[-1]:
             remaining.append(stock_length - part)
         else:
-            if part <= remaining[len(remaining) - 1]:
-                remaining[len(remaining) - 1] -= part
-            else:
-                remaining.append(stock_length - part)
+           remaining[-1] -= part
     return remaining
 
-parts = expand_order(ORDER)
-remaining1 = first_fit(parts, STOCK_LENGTH)
-waste1 = sum(remaining1)
-waste_pst1 = round(waste1 / len(remaining1) / STOCK_LENGTH * 100, 2)
-remaining2 = next_fit(parts, STOCK_LENGTH)
-waste2 = sum(remaining2)
-waste_pst2 = round(waste2 / len(remaining2) / STOCK_LENGTH * 100, 2)
-remaining3 = first_fit(sorted(parts, reverse = True), STOCK_LENGTH)
-waste3 = sum(remaining3)
-waste_pst3 = round(waste3 / len(remaining3) / STOCK_LENGTH * 100, 2)
+def print_row(title, function, stock_length):
+    waste = sum(function)
+    waste_pst = round(waste / len(function) / STOCK_LENGTH * 100, 2)
+    print(f'{title:<10}  {len(function):<4}  {waste:<10}  {waste_pst:>0}')
 
-print (f'First Fit method: Number of Stocks: {len(remaining1)} | Wasted metal: {waste1} | Percentage of wasted to stock: {waste_pst1}%')
-print (f'Next Fit method: Number of Stocks: {len(remaining2)} | Wasted metal: {waste2} | Percentage of wasted to stock: {waste_pst2}%')
-print (f'FFD method: Number of Stocks: {len(remaining3)} | Wasted metal: {waste3} | Percentage of wasted to stock: {waste_pst3}%')
+parts = expand_order(ORDER)
+print(f'{'Method':<10}  {'Bars':<4}  {'Waste, mm':<10}  {'Waste, %':>0}')
+print_row('Next Fit:',next_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
+print_row('First Fit:',first_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
+print_row('FFD:',first_fit(sorted(parts, reverse = True), STOCK_LENGTH), STOCK_LENGTH)
