@@ -1,3 +1,4 @@
+import math
 STOCK_LENGTH = 6000 # длина заготовки, мм
 ORDER = {1300: 6, 1900: 6, 3200: 6} #длина детали, мм: количество
 
@@ -34,9 +35,16 @@ def next_fit(parts, stock_length):
     return remaining
 
 parts = expand_order(ORDER)
-remaining = first_fit(parts, STOCK_LENGTH)
-waste = sum(remaining)
-waste_pst = round(waste / len(remaining) / STOCK_LENGTH * 100, 2)
-print (f'Number of Stocks: {len(remaining)} | Wasted metal: {waste} | Percentage of wasted to stock: {waste_pst}%')
-print (f'Next Fit: {len(next_fit(parts, STOCK_LENGTH))}, {sum(next_fit(parts, STOCK_LENGTH))}')
-print (f'FFD: {len(first_fit(sorted(parts, reverse = True), STOCK_LENGTH))}, {sum((first_fit(sorted(parts, reverse = True), STOCK_LENGTH)))}')
+remaining1 = first_fit(parts, STOCK_LENGTH)
+waste1 = sum(remaining1)
+waste_pst1 = round(waste1 / len(remaining1) / STOCK_LENGTH * 100, 2)
+remaining2 = next_fit(parts, STOCK_LENGTH)
+waste2 = sum(remaining2)
+waste_pst2 = round(waste2 / len(remaining2) / STOCK_LENGTH * 100, 2)
+remaining3 = first_fit(sorted(parts, reverse = True), STOCK_LENGTH)
+waste3 = sum(remaining3)
+waste_pst3 = round(waste3 / len(remaining3) / STOCK_LENGTH * 100, 2)
+
+print (f'First Fit method: Number of Stocks: {len(remaining1)} | Wasted metal: {waste1} | Percentage of wasted to stock: {waste_pst1}%')
+print (f'Next Fit method: Number of Stocks: {len(remaining2)} | Wasted metal: {waste2} | Percentage of wasted to stock: {waste_pst2}%')
+print (f'FFD method: Number of Stocks: {len(remaining3)} | Wasted metal: {waste3} | Percentage of wasted to stock: {waste_pst3}%')
