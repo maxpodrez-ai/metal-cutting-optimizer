@@ -39,9 +39,13 @@ def print_row(title, remaining, stock_length):
     waste_pst = round(waste / len(remaining) / stock_length * 100, 2)
     print(f'{title:<10}  {len(remaining):<4}  {waste:<10}  {waste_pst:>8.1f}')
 
-parts = expand_order(ORDER)
-print(f'{'Method':<10}  {'Bars':<4}  {'Waste, mm':<10}  {'Waste, %':>8}')
-print_row('Next Fit:',next_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
-print_row('First Fit:',first_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
-print_row('FFD:',first_fit(sorted(parts, reverse = True), STOCK_LENGTH), STOCK_LENGTH)
-print ('Minimal quantity of stocks based on used material:', lower_bound(parts, STOCK_LENGTH))
+def main():
+    parts = expand_order(ORDER)
+    print(f'{'Method':<10}  {'Bars':<4}  {'Waste, mm':<10}  {'Waste, %':>8}')
+    print_row('Next Fit:',next_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
+    print_row('First Fit:',first_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
+    print_row('FFD:',first_fit(sorted(parts, reverse = True), STOCK_LENGTH), STOCK_LENGTH)
+    print ('Minimal quantity of stocks based on used material:', lower_bound(parts, STOCK_LENGTH))
+
+if __name__ == '__main__':
+    main()
