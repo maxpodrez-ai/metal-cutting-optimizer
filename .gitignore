@@ -5,6 +5,7 @@ venv/
 # Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # Streamlit secrets (will appear at deploy time)
 .streamlit/secrets.toml
