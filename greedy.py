@@ -1,6 +1,20 @@
 import math
+
 STOCK_LENGTH = 6000 # длина заготовки, мм
 ORDER = {1300: 6, 1900: 6, 3200: 6} #длина детали, мм: количество
+
+def validate_order(order, stock_length):
+    if stock_length <= 0:
+        raise ValueError('Stock length must be bigger than 0')
+    if not order:
+        raise ValueError("Empty order")
+    for length, count in order.items():
+        if count <= 0:
+            raise ValueError("Quantity of parts must be bigger than 0")
+        if length > stock_length:
+            raise ValueError("Part must be smaller than stock length")
+        if length <= 0:
+            raise ValueError("Parts must be bigger than 0")
 
 def expand_order(order):
     parts = []
@@ -40,6 +54,7 @@ def print_row(title, remaining, stock_length):
     print(f'{title:<10}  {len(remaining):<4}  {waste:<10}  {waste_pst:>8.1f}')
 
 def main():
+    validate_order(ORDER, STOCK_LENGTH)
     parts = expand_order(ORDER)
     print(f'{'Method':<10}  {'Bars':<4}  {'Waste, mm':<10}  {'Waste, %':>8}')
     print_row('Next Fit:',next_fit(parts, STOCK_LENGTH), STOCK_LENGTH)

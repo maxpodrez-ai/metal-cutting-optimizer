@@ -1,6 +1,5 @@
-from platform import AndroidVer
-
-from greedy import expand_order, first_fit, next_fit, lower_bound
+from greedy import expand_order, first_fit, next_fit, lower_bound, validate_order, STOCK_LENGTH
+import pytest
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 
 def test_expand_order():
@@ -40,21 +39,44 @@ def test_next_fit_differs_from_first_fit():
 
 def test_balance_first_fit():
     parts = expand_order(CONTROL_ORDER)
-    a = len(first_fit(parts, 6000))
-    b = sum(parts)
-    c = sum(first_fit(parts, 6000))
-    assert a * 6000 == b + c
+    bars = len(first_fit(parts, 6000))
+    parts_total = sum(parts)
+    waste = sum(first_fit(parts, 6000))
+    assert bars * 6000 == parts_total + waste
 
 def test_balance_next_fit():
     parts = expand_order(CONTROL_ORDER)
-    a = len(next_fit(parts, 6000))
-    b = sum(parts)
-    c = sum(next_fit(parts, 6000))
-    assert a * 6000 == b + c
+    bars = len(next_fit(parts, 6000))
+    parts_total = sum(parts)
+    waste = sum(next_fit(parts, 6000))
+    assert bars * 6000 == parts_total + waste
 
 def test_balance_ffd():
     parts = expand_order(CONTROL_ORDER)
-    a = len(first_fit(sorted(parts, reverse = True), 6000))
-    b = sum(parts)
-    c = sum(first_fit(sorted(parts, reverse = True), 6000))
-    assert a * 6000 == b + c
+    bars = len(first_fit(sorted(parts, reverse = True), 6000))
+    parts_total = sum(parts)
+    waste = sum(first_fit(sorted(parts, reverse = True), 6000))
+    assert bars * 6000 == parts_total + waste
+
+def test_validate_rejects_part_longer_than_stock():
+    with pytest.raises(ValueError):
+        validate_order({7000: 1},6000)
+
+def test_validate_accepts_part_equal_to_stock():
+    validate_order({6000: 1},6000)
+
+def test_validate_rejects_empty_order():
+    with pytest.raises(ValueError):
+        validate_order({},6000)
+
+def test_validate_rejects_zero_or_negative_quantity():
+    with pytest.raises(ValueError):
+        validate_order({4000: -2},6000)
+
+def test_validate_rejects_zero_or_negative_parts():
+    with pytest.raises(ValueError):
+        validate_order({-4000: 2},6000)
+
+def test_validate_rejects_zero_or_negative_stock():
+    with pytest.raises(ValueError):
+        validate_order({4000: 2},-6000)
