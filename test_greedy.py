@@ -1,4 +1,4 @@
-from greedy import expand_order, first_fit, next_fit, lower_bound, validate_order, STOCK_LENGTH
+from greedy import expand_order, first_fit, next_fit, lower_bound, validate_order
 import pytest
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 
@@ -60,23 +60,29 @@ def test_balance_ffd():
 
 def test_validate_rejects_part_longer_than_stock():
     with pytest.raises(ValueError):
-        validate_order({7000: 1},6000)
+        validate_order({7000: 1}, 6000)
 
 def test_validate_accepts_part_equal_to_stock():
-    validate_order({6000: 1},6000)
+    validate_order({6000: 1}, 6000)
 
 def test_validate_rejects_empty_order():
     with pytest.raises(ValueError):
-        validate_order({},6000)
+        validate_order({}, 6000)
 
 def test_validate_rejects_zero_or_negative_quantity():
     with pytest.raises(ValueError):
-        validate_order({4000: -2},6000)
+        validate_order({4000: -2}, 6000)
+    with pytest.raises(ValueError):
+        validate_order({4000: 0}, 6000)
 
 def test_validate_rejects_zero_or_negative_parts():
     with pytest.raises(ValueError):
-        validate_order({-4000: 2},6000)
+        validate_order({-4000: 2}, 6000)
+    with pytest.raises(ValueError):
+        validate_order({0: 2}, 6000)
 
 def test_validate_rejects_zero_or_negative_stock():
     with pytest.raises(ValueError):
-        validate_order({4000: 2},-6000)
+        validate_order({4000: 2}, -6000)
+    with pytest.raises(ValueError):
+        validate_order({4000: 3}, 0)
