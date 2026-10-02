@@ -5,7 +5,7 @@ ORDER = {1300: 6, 1900: 6, 3200: 6} #длина детали, мм: количе
 
 def validate_order(order, stock_length):
     if stock_length <= 0:
-        raise ValueError(f'Stock length {stock_length} is equal or smaller than 0')
+        raise ValueError(f'Stock length {stock_length} mm is equal or smaller than 0')
     if not order:
         raise ValueError("Empty order")
     for length, count in order.items():
@@ -14,7 +14,7 @@ def validate_order(order, stock_length):
         if length > stock_length:
             raise ValueError(f"Part {length} mm is bigger than stock length {stock_length} mm")
         if length <= 0:
-            raise ValueError(f"Part {length} is equal or smaller than 0")
+            raise ValueError(f"Part {length} mm is equal or smaller than zero")
 
 def expand_order(order):
     parts = []

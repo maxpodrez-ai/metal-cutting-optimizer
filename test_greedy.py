@@ -59,30 +59,30 @@ def test_balance_ffd():
     assert bars * 6000 == parts_total + waste
 
 def test_validate_rejects_part_longer_than_stock():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="is bigger than"):
         validate_order({7000: 1}, 6000)
 
 def test_validate_accepts_part_equal_to_stock():
     validate_order({6000: 1}, 6000)
 
 def test_validate_rejects_empty_order():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Empty order"):
         validate_order({}, 6000)
 
 def test_validate_rejects_zero_or_negative_quantity():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Quantity of parts"):
         validate_order({4000: -2}, 6000)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Quantity of parts"):
         validate_order({4000: 0}, 6000)
 
 def test_validate_rejects_zero_or_negative_parts():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="is equal or smaller than zero"):
         validate_order({-4000: 2}, 6000)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="is equal or smaller than zero"):
         validate_order({0: 2}, 6000)
 
 def test_validate_rejects_zero_or_negative_stock():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Stock length"):
         validate_order({4000: 2}, -6000)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Stock length"):
         validate_order({4000: 3}, 0)
