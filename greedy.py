@@ -27,17 +27,23 @@ def lower_bound(parts, stock_length):
     return math.ceil(sum(parts) / stock_length)
 
 def first_fit(parts, stock_length):
-    remaining = []
+    bars = []
     for part in parts:
         found = False
-        for j in range(len(remaining)):
-            if part <= remaining[j]:
-                remaining[j] -= part
+        for i in range(len(bars)):
+            if sum(bars[i]) + part <= stock_length:
+                bars[i].append(part)
                 found = True
                 break
         if not found:
-            remaining.append(stock_length - part)
-    return remaining
+            bars.append([part])
+    return bars
+
+def remainders(bars, stock_length):
+    remainder = []
+    for bar in bars:
+        remainder.append(stock_length - sum(bar))
+    return remainder
 
 def next_fit(parts, stock_length):
     remaining = []
@@ -58,8 +64,8 @@ def main():
     parts = expand_order(ORDER)
     print(f'{'Method':<10}  {'Bars':<4}  {'Waste, mm':<10}  {'Waste, %':>8}')
     print_row('Next Fit:',next_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
-    print_row('First Fit:',first_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
-    print_row('FFD:',first_fit(sorted(parts, reverse = True), STOCK_LENGTH), STOCK_LENGTH)
+    print_row('First Fit:',remainders(first_fit(parts, STOCK_LENGTH), STOCK_LENGTH), STOCK_LENGTH)
+    print_row('FFD:',remainders(first_fit(sorted(parts, reverse = True), STOCK_LENGTH), STOCK_LENGTH), STOCK_LENGTH)
     print ('Minimal quantity of stocks based on used material:', lower_bound(parts, STOCK_LENGTH))
 
 if __name__ == '__main__':
