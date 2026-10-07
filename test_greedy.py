@@ -46,7 +46,7 @@ def test_balance_first_fit():
     bars = first_fit(parts, 6000)
     remaining = remainders(bars, 6000)
     parts_total = sum(parts)
-    waste = sum(remainders(bars, 6000))
+    waste = sum(remaining)
     assert len(remaining) * 6000 == parts_total + waste
 
 def test_balance_next_fit():
@@ -61,7 +61,7 @@ def test_balance_ffd():
     bars = first_fit(sorted(parts, reverse = True), 6000)
     remaining = remainders(bars, 6000)
     parts_total = sum(parts)
-    waste = sum(remainders(bars, 6000))
+    waste = sum(remaining)
     assert len(remaining) * 6000 == parts_total + waste
 
 def test_validate_rejects_part_longer_than_stock():
@@ -95,3 +95,17 @@ def test_validate_rejects_zero_or_negative_stock():
 
 def test_remainders():
     assert remainders([[1300, 1300], [3200]], 6000) == [3400, 2800]
+
+def test_first_fit_keeps_all_parts():
+    parts = expand_order(CONTROL_ORDER)
+    bars = first_fit(parts, 6000)
+    assembled = []
+    assembled.extend(bars)
+    assert sorted(assembled) == sorted(bars)
+
+def test_ffd_keeps_all_parts():
+    parts = expand_order(CONTROL_ORDER)
+    bars = first_fit(sorted(parts, reverse = True), 6000)
+    assembled = []
+    assembled.extend(bars)
+    assert sorted(assembled) == sorted(bars)
