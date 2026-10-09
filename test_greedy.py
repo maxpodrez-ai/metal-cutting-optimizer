@@ -14,7 +14,8 @@ def test_first_fit_control_example():
 
 def test_next_fit_exact_fit():
     parts = expand_order({3000: 2})
-    remaining = next_fit(parts, 6000)
+    bars = next_fit(parts, 6000)
+    remaining = remainders(bars, 6000)
     assert remaining == [0]
 
 def test_first_fit_exact_fit():
@@ -37,7 +38,8 @@ def test_lower_bound_control_example():
 
 def test_next_fit_differs_from_first_fit():
     parts = expand_order({3500: 1, 4000: 1, 2500: 1})
-    assert len(next_fit(parts, 6000)) == 3
+    bars = next_fit(parts, 6000)
+    assert len(bars) == 3
     bars = first_fit(parts, 6000)
     assert len(bars) == 2
 
@@ -51,10 +53,11 @@ def test_balance_first_fit():
 
 def test_balance_next_fit():
     parts = expand_order(CONTROL_ORDER)
-    bars = len(next_fit(parts, 6000))
+    bars = next_fit(parts, 6000)
+    remaining = remainders(bars, 6000)
     parts_total = sum(parts)
-    waste = sum(next_fit(parts, 6000))
-    assert bars * 6000 == parts_total + waste
+    waste = sum(remaining)
+    assert len(remaining) * 6000 == parts_total + waste
 
 def test_balance_ffd():
     parts = expand_order(CONTROL_ORDER)
@@ -96,16 +99,27 @@ def test_validate_rejects_zero_or_negative_stock():
 def test_remainders():
     assert remainders([[1300, 1300], [3200]], 6000) == [3400, 2800]
 
+def collect_parts(bars):
+    parts = expand_order(CONTROL_ORDER)
+    assembled = []
+    for bar in bars:
+        assembled.extend(bar)
+    return assembled
+
 def test_first_fit_keeps_all_parts():
     parts = expand_order(CONTROL_ORDER)
     bars = first_fit(parts, 6000)
-    assembled = []
-    assembled.extend(bars)
-    assert sorted(assembled) == sorted(bars)
+    assembled = collect_parts(bars)
+    assert sorted(assembled) == sorted(parts)
 
 def test_ffd_keeps_all_parts():
     parts = expand_order(CONTROL_ORDER)
     bars = first_fit(sorted(parts, reverse = True), 6000)
-    assembled = []
-    assembled.extend(bars)
-    assert sorted(assembled) == sorted(bars)
+    assembled = collect_parts(bars)
+    assert sorted(assembled) == sorted(parts)
+
+def test_next_fit_keeps_all_parts():
+    parts = expand_order(CONTROL_ORDER)
+    bars = next_fit(parts, 6000)
+    assembled = collect_parts(bars)
+    assert sorted(assembled) == sorted(parts)

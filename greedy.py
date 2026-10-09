@@ -46,13 +46,13 @@ def remainders(bars, stock_length):
     return remainder
 
 def next_fit(parts, stock_length):
-    remaining = []
+    bars = []
     for part in parts:
-        if not remaining or part > remaining[-1]:
-            remaining.append(stock_length - part)
+        if not bars or stock_length < sum(bars[-1]) + part:
+            bars.append([part])
         else:
-            remaining[-1] -= part
-    return remaining
+            bars[-1].append(part)
+    return bars
 
 def print_row(title, remaining, stock_length):
     waste = sum(remaining)
@@ -63,7 +63,7 @@ def main():
     validate_order(ORDER, STOCK_LENGTH)
     parts = expand_order(ORDER)
     print(f'{'Method':<10}  {'Bars':<4}  {'Waste, mm':<10}  {'Waste, %':>8}')
-    print_row('Next Fit:',next_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
+    print_row('Next Fit:',remainders(next_fit(parts, STOCK_LENGTH), STOCK_LENGTH), STOCK_LENGTH)
     print_row('First Fit:',remainders(first_fit(parts, STOCK_LENGTH), STOCK_LENGTH), STOCK_LENGTH)
     print_row('FFD:',remainders(first_fit(sorted(parts, reverse = True), STOCK_LENGTH), STOCK_LENGTH), STOCK_LENGTH)
     print ('Minimal quantity of stocks based on used material:', lower_bound(parts, STOCK_LENGTH))
