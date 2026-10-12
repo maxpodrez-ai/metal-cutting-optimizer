@@ -26,7 +26,7 @@ def test_first_fit_exact_fit():
 
 def test_ffd_control_example():
     parts = expand_order(CONTROL_ORDER)
-    bars = first_fit(sorted(parts, reverse = True), 6000)
+    bars = first_fit(sorted(parts, reverse=True), 6000)
     remaining = remainders(bars, 6000)
     assert len(remaining) == 8
     assert sum(remaining) == 9600
@@ -61,7 +61,7 @@ def test_balance_next_fit():
 
 def test_balance_ffd():
     parts = expand_order(CONTROL_ORDER)
-    bars = first_fit(sorted(parts, reverse = True), 6000)
+    bars = first_fit(sorted(parts, reverse=True), 6000)
     remaining = remainders(bars, 6000)
     parts_total = sum(parts)
     waste = sum(remaining)
@@ -114,7 +114,7 @@ def test_first_fit_keeps_all_parts():
 
 def test_ffd_keeps_all_parts():
     parts = expand_order(CONTROL_ORDER)
-    bars = first_fit(sorted(parts, reverse = True), 6000)
+    bars = first_fit(sorted(parts, reverse=True), 6000)
     assembled = collect_parts(bars)
     assert sorted(assembled) == sorted(parts)
 
