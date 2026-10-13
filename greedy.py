@@ -68,7 +68,7 @@ def main():
     print_row('First Fit:',first_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
     print_row('FFD:',first_fit(sorted(parts, reverse=True), STOCK_LENGTH), STOCK_LENGTH)
     print("="*38)
-    print(f'Lower bound: {lower_bound(parts, STOCK_LENGTH):>25}')
+    print(f'Lower bound: {lower_bound(parts, STOCK_LENGTH):>3}')
 
 if __name__ == '__main__':
     main()
