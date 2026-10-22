@@ -100,7 +100,6 @@ def test_remainders():
     assert remainders([[1300, 1300], [3200]], 6000) == [3400, 2800]
 
 def collect_parts(bars):
-    parts = expand_order(CONTROL_ORDER)
     assembled = []
     for bar in bars:
         assembled.extend(bar)
