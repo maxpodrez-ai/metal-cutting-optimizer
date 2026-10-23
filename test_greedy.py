@@ -1,4 +1,4 @@
-from greedy import expand_order, first_fit, next_fit, lower_bound, validate_order, remainders
+from greedy import expand_order, first_fit, next_fit, lower_bound, validate_order, remainders, collect_parts
 import pytest
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 
@@ -98,12 +98,6 @@ def test_validate_rejects_zero_or_negative_stock():
 
 def test_remainders():
     assert remainders([[1300, 1300], [3200]], 6000) == [3400, 2800]
-
-def collect_parts(bars):
-    assembled = []
-    for bar in bars:
-        assembled.extend(bar)
-    return assembled
 
 def test_first_fit_keeps_all_parts():
     parts = expand_order(CONTROL_ORDER)

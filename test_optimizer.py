@@ -1,14 +1,8 @@
 from optimizer import optimal_cut
-from greedy import expand_order, remainders
+from greedy import expand_order, remainders, collect_parts
 
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 STOCK_LENGTH = 6000
-
-def collect_parts(bars):
-    assembled = []
-    for bar in bars:
-        assembled.extend(bar)
-    return assembled
 
 def test_small_order():
     parts = expand_order({3500: 1, 4000: 1, 2500: 1})

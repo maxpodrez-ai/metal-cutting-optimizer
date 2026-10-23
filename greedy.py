@@ -23,6 +23,12 @@ def expand_order(order):
             parts.append(length)
     return parts
 
+def collect_parts(bars):
+    assembled = []
+    for bar in bars:
+        assembled.extend(bar)
+    return assembled
+
 def lower_bound(parts, stock_length):
     return math.ceil(sum(parts) / stock_length)
 
@@ -60,10 +66,13 @@ def print_row(title, bars, stock_length):
     waste_pst = waste / len(remaining) / stock_length * 100
     print(f'{title:<10}  {len(remaining):>4}  {waste:>10}  {waste_pst:>8.1f}')
 
+def print_header():
+    print(f'{"Method":<10}  {"Bars":>4}  {"Waste, mm":>10}  {"Waste, %":>8}')
+
 def main():
     validate_order(ORDER, STOCK_LENGTH)
     parts = expand_order(ORDER)
-    print(f'{"Method":<10}  {"Bars":>4}  {"Waste, mm":>10}  {"Waste, %":>8}')
+    print_header()
     print_row('Next Fit:',next_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
     print_row('First Fit:',first_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
     print_row('FFD:',first_fit(sorted(parts, reverse=True), STOCK_LENGTH), STOCK_LENGTH)
