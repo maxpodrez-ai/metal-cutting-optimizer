@@ -45,7 +45,10 @@ def optimal_cut(parts, stock_length, time_limit=10):
         for bar in optimal_solution:
             if bar != []:
                 non_empty_solution.append(bar)
-        return non_empty_solution
+        if len(non_empty_solution) <= len(ffd_bars):
+            return non_empty_solution
+        else:
+            return ffd_bars
     else:
         return ffd_bars
 

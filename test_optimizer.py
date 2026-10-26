@@ -1,5 +1,5 @@
 from optimizer import optimal_cut
-from greedy import expand_order, remainders, collect_parts
+from greedy import expand_order, remainders, collect_parts, first_fit
 
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 STOCK_LENGTH = 6000
@@ -18,3 +18,9 @@ def test_optimizer_completeness():
     parts = expand_order(CONTROL_ORDER)
     assembled = collect_parts(optimal_cut(parts, STOCK_LENGTH))
     assert sorted(assembled) == sorted(parts)
+
+def test_tiny_time_limit_not_worse_ffd():
+    parts = expand_order(CONTROL_ORDER)
+    optimal_result = optimal_cut(parts, STOCK_LENGTH, time_limit=0.0001)
+    ffd_result = first_fit(sorted(parts, reverse=True), STOCK_LENGTH)
+    assert len(optimal_result) <= len(ffd_result)
