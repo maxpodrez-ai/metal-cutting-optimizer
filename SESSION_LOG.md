@@ -4,6 +4,44 @@
 
 ---
 
+## 2026-10-26 — Session 17: optimizer safeguards, solver-time experiment, stage 4 closed
+
+**Done**
+- `compare.py`: tuple unpacking in the summary loop, PEP 8 names (`4869212`).
+- `optimal_cut`: guard "never return more bars than FFD" (`e2f814f`). It turned out to be redundant: with
+  `m = len(ffd_bars)` the model has no columns for extra bars. Kept as insurance in case `m` is chosen differently later.
+- `test_tiny_time_limit_not_worse_ffd`: at `time_limit=0.0001` the status is `UNKNOWN`, so the test exercises the
+  FFD fallback; it checks bar count ≤ FFD and completeness of the same result. A broken fallback (`return []`)
+  is now caught. 24 passed.
+- Experiment (`experiment.py`, `docs/experiments.md`, `1cb1edb`): 4 orders (18–72 parts), symmetry breaking on/off,
+  3 runs × 3 solves per variant, 30 s limit (never reached).
+  - H1 (more parts ⇒ slower) — partially: 0.03 s → 0.26 s from 18 to 72 parts, but size is not the main factor.
+  - H2 (`y[j] >= y[j+1]` ⇒ faster) — inconclusive: Big34 medians 7.9 s vs 7.6 s, ranges 5.2–14.1 vs 6.9–14.5 s overlap.
+  - H3 (optimum > lower bound ⇒ slow) — confirmed: Big34 (13 vs 12) takes seconds; Big51/Big72 (optimum = LB) < 0.3 s.
+- From now on, repository content is in English (`CLAUDE.md`, `dfb7100`).
+- **Stage 4 closed on 26.10.**
+
+**Learned**
+- The most reliable safeguard is built into the design: choosing `m` from FFD already guarantees "not worse than FFD"
+  (like a locating pin in a fixture instead of an inspection step after the operation).
+- A test must check the result it actually produced — a second solver call checks a different result.
+- Solve time is a measurement: units, a measuring range larger than the value (the time limit), repeated measurements,
+  median and spread. If the ranges overlap, the difference may be noise.
+- Symmetry: bars are interchangeable, so every plan has many equivalent numberings. `y[j] >= y[j+1]` removes only part
+  of it, and CP-SAT detects symmetry on its own.
+- What makes an order hard is the gap between the optimum and the lower bound, not the number of parts.
+- English: articles (*the* optimum, *the* lower bound); no comma before *where* / *than*; decimal point, not comma.
+
+**Next time (stage 5 — Streamlit)**
+1. Split the code: algorithms and validation stay in `greedy.py` / `optimizer.py`, the UI goes into `app.py`.
+2. Streamlit basics: the script reruns on every interaction; inputs (stock length, parts table via `st.data_editor`),
+   a "Calculate" button, `st.metric` for bars / waste / savings vs. greedy.
+3. Pilot "Hello world" deploy on Streamlit Community Cloud — needs a GitHub repository: decide what becomes the main hub
+   (GitHub or the bundle sync).
+4. Optional: apply the English corrections in `docs/experiments.md` if not done yet.
+
+---
+
 ## 2026-10-23 — Сессия 16: честное сравнение методов (`compare.py`)
 
 **Что сделали**
