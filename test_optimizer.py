@@ -23,4 +23,6 @@ def test_tiny_time_limit_not_worse_ffd():
     parts = expand_order(CONTROL_ORDER)
     optimal_result = optimal_cut(parts, STOCK_LENGTH, time_limit=0.0001)
     ffd_result = first_fit(sorted(parts, reverse=True), STOCK_LENGTH)
+    assembled = collect_parts(optimal_result)
     assert len(optimal_result) <= len(ffd_result)
+    assert sorted(assembled) == sorted(parts)

@@ -4,7 +4,7 @@ from ortools.sat.python import cp_model
 STOCK_LENGTH = 6000
 ORDER = {1300:6, 1900: 6, 3200: 6}
 
-def optimal_cut(parts, stock_length, time_limit=10):
+def optimal_cut(parts, stock_length, time_limit=10, symmetry_breaking=False):
     ffd_bars = first_fit(sorted(parts, reverse = True), stock_length)
     m = len(ffd_bars)
     n = len(parts)
@@ -28,6 +28,10 @@ def optimal_cut(parts, stock_length, time_limit=10):
         for i in range(n):
             used_length += x[i][j] * parts[i]
         model.add(used_length <= stock_length * y[j])
+
+    if symmetry_breaking:
+        for j in range(m-1):
+            model.add(y[j] >= y[j+1])
 
     model.minimize(sum(y))
     solver = cp_model.CpSolver()

@@ -33,7 +33,7 @@ def main():
 
     print(f"{'Order':<8} {'Parts':>5} {'NF':>3} {'FF':>3} {'FFD':>3} {'Opt':>3} {'LB':>3}")
     for name, n_parts, nf, ff, ffd, opt, lb in summary:
-        print(f'{name:<8} {n_parts:>5} {nf:>3} {ff:>3} {ffd:>3} {opt:>3} {lb:>3}')
+        print(f"{name:<8} {n_parts:>5} {nf:>3} {ff:>3} {ffd:>3} {opt:>3} {lb:>3}")
 
 
 if __name__ == '__main__':
