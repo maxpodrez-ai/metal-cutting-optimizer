@@ -15,25 +15,25 @@ def main():
     for name, order in ORDERS.items():
         validate_order(order, STOCK_LENGTH)
         parts = expand_order(order)
-        nfbars = next_fit(parts, STOCK_LENGTH)
-        ffbars = first_fit(parts, STOCK_LENGTH)
-        ffdbars = first_fit(sorted(parts, reverse=True), STOCK_LENGTH)
-        optimalbars = optimal_cut(parts, STOCK_LENGTH)
+        nf_bars = next_fit(parts, STOCK_LENGTH)
+        ff_bars = first_fit(parts, STOCK_LENGTH)
+        ffd_bars = first_fit(sorted(parts, reverse=True), STOCK_LENGTH)
+        optimal_bars = optimal_cut(parts, STOCK_LENGTH)
         lower = lower_bound(parts, STOCK_LENGTH)
         print(f'{name} ({len(parts)} parts)')
         print_header()
-        print_row('Next Fit:', nfbars, STOCK_LENGTH)
-        print_row('First Fit:', ffbars, STOCK_LENGTH)
-        print_row('FFD:', ffdbars, STOCK_LENGTH)
-        print_row('Optimal:', optimalbars, STOCK_LENGTH)
+        print_row('Next Fit:', nf_bars, STOCK_LENGTH)
+        print_row('First Fit:', ff_bars, STOCK_LENGTH)
+        print_row('FFD:', ffd_bars, STOCK_LENGTH)
+        print_row('Optimal:', optimal_bars, STOCK_LENGTH)
         print("="*38)
         print(f'Lower bound: {lower:>3}')
         print()
-        summary.append([name, len(parts), len(nfbars), len(ffbars), len(ffdbars), len(optimalbars), lower])
+        summary.append([name, len(parts), len(nf_bars), len(ff_bars), len(ffd_bars), len(optimal_bars), lower])
 
     print(f"{'Order':<8} {'Parts':>5} {'NF':>3} {'FF':>3} {'FFD':>3} {'Opt':>3} {'LB':>3}")
-    for row in summary:
-        print(f'{row[0]:<8} {row[1]:>5} {row[2]:>3} {row[3]:>3} {row[4]:>3} {row[5]:>3} {row[6]:>3}')
+    for name, n_parts, nf, ff, ffd, opt, lb in summary:
+        print(f'{name:<8} {n_parts:>5} {nf:>3} {ff:>3} {ffd:>3} {opt:>3} {lb:>3}')
 
 
 if __name__ == '__main__':
