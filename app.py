@@ -35,3 +35,9 @@ if st.button('Calculate'):
     col1.metric('Bars', len(optimal_bars), delta=len(optimal_bars) - len(ffd_bars), delta_color='inverse')
     col2.metric('Waste, %', f'{waste_opt_pct:.1f}', delta=f'{waste_opt_pct - waste_ffd_pct:.1f}', delta_color='inverse')
     col3.metric('Saved metal, mm', waste_ffd_mm - waste_opt_mm)
+    opt_bars_list = []
+    for number, bar in enumerate(optimal_bars, start=1):
+        used = sum(bar)
+        row = {'Bar': number, 'Parts, mm': ' + '.join(str(part) for part in bar), 'Used, mm': used, 'Remainder, mm': stock_length - used}
+        opt_bars_list.append(row)
+    st.dataframe(opt_bars_list, hide_index=True)
