@@ -1,5 +1,6 @@
 import streamlit as st
-from greedy import validate_order
+from greedy import validate_order, first_fit, expand_order, waste_stats
+from optimizer import optimal_cut
 
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 st.title('Metal Cutting Optimizer')
@@ -7,20 +8,30 @@ st.write('Finds a cutting plan with minimal waste and compares it with simple gr
 initial_rows = []
 for length, quantity in CONTROL_ORDER.items():
     initial_rows.append({'length': length, 'quantity': quantity})
-stock_length = st.number_input(label='Stock Length, mm', min_value=1, step=100, value=6000)
-st.write(f"Stock length: {stock_length} mm")
+stock_length = st.number_input(label='Stock length, mm', min_value=1, step=100, value=6000)
 rows = st.data_editor(initial_rows, num_rows="dynamic")
 order = {}
+
 for row in rows:
     if row["length"] is None or row["quantity"] is None:
         continue
     length = row["length"]
     quantity = row["quantity"]
     order[length] = order.get(length, 0) + quantity
-st.write(order)
+
 try:
     validate_order(order, stock_length)
 except ValueError as e:
     st.error(f'{e}')
     st.stop()
 
+if st.button('Calculate'):
+    parts = expand_order(order)
+    ffd_bars = first_fit(sorted(parts, reverse=True), stock_length)
+    optimal_bars = optimal_cut(parts, stock_length)
+    waste_opt_mm, waste_opt_pct = waste_stats(optimal_bars, stock_length)
+    waste_ffd_mm, waste_ffd_pct = waste_stats(ffd_bars, stock_length)
+    col1, col2, col3 = st.columns(3)
+    col1.metric('Bars', len(optimal_bars), delta=len(optimal_bars) - len(ffd_bars), delta_color='inverse')
+    col2.metric('Waste, %', f'{waste_opt_pct:.1f}', delta=f'{waste_opt_pct - waste_ffd_pct:.1f}', delta_color='inverse')
+    col3.metric('Saved metal, mm', waste_ffd_mm - waste_opt_mm)

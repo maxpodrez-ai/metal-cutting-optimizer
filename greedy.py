@@ -62,12 +62,17 @@ def next_fit(parts, stock_length):
 
 def print_row(title, bars, stock_length):
     remaining = remainders(bars, stock_length)
-    waste = sum(remaining)
-    waste_pst = waste / len(remaining) / stock_length * 100
+    waste, waste_pst = waste_stats(bars, stock_length)
     print(f'{title:<10}  {len(remaining):>4}  {waste:>10}  {waste_pst:>8.1f}')
 
 def print_header():
     print(f'{"Method":<10}  {"Bars":>4}  {"Waste, mm":>10}  {"Waste, %":>8}')
+
+def waste_stats(bars, stock_length):
+    remaining = remainders(bars, stock_length)
+    waste = sum(remaining)
+    waste_pst = waste / len(remaining) / stock_length * 100
+    return waste, waste_pst
 
 def main():
     validate_order(ORDER, STOCK_LENGTH)
