@@ -4,6 +4,65 @@
 
 ---
 
+## 2026-11-12 — Session 19: metrics, GitHub, pilot deploy (stage 5 closed), cutting plan table
+
+**Done**
+- Step 3 (`f4ce136`): "Calculate" button; FFD and the optimum are computed only on click; three metrics vs. FFD in
+  `st.columns(3)`: Bars **7 (−1)**, Waste **8.6 % (−11.4)**, Saved metal **6000 mm**. The waste formula moved into a shared
+  helper `greedy.waste_stats(bars, stock_length)` → `(waste_mm, waste_pct)`, used by both `print_row` and the app.
+- GitHub: private repository https://github.com/maxpodrez-ai/metal-cutting-optimizer (`origin`). Decision: GitHub is a
+  **deploy mirror**; the bundle sync stays the main link between the machines; only the desktop pushes.
+  History checked before the first push: one author with the noreply email, no personal data.
+- Pilot deploy on Streamlit Community Cloud: **https://metal-cutting-optimizer.streamlit.app/** (private until stage 7),
+  **Python 3.14**. Acceptance passed: 7 / 8.6 % / 6000 mm and the "Part 7000 mm…" error, same as locally.
+  **Stage 5 closed on 12.11** (`c18a088`).
+- Step 6a (`5e5e539`): the cutting plan as a table under the metrics — Bar, Parts (`3200 + 1900`), Used, Remainder.
+  Check: every row Used + Remainder = 6000; Remainder total = 3600 (= waste metric); Used total = 38400 (= order).
+
+**Learned**
+- `st.button` returns `True` only in the rerun caused by the click; `st.columns`, `st.metric(delta=…, delta_color="inverse")`
+  (less is better → inverse colours). Format the delta too, not only the value.
+- A function that returns two values: unpack them into named variables (`waste_mm, waste_pct = …`) instead of `[0]`/`[1]`;
+  the function name must say what it returns.
+- Streamlit Cloud: a private repo needs GitHub access granted in Settings → Linked accounts; the default Python is 3.12 —
+  pick 3.14 in Advanced settings; a private repo gives a private app; every push to `main` redeploys.
+  OR-Tools Linux wheels can be checked in the PyPI metadata before deploying.
+- `enumerate(items, start=1)`; `" + ".join(str(x) for x in items)` — work with the list itself, not its printed text.
+- Correct output with misleading names is a time bomb: `used` held the remainder and the dict swapped the values back.
+- Sanity checks in the UI: each row sums to the stock length; totals match the metrics (material balance).
+
+**Next time (Fri 13.11 — stage 6)**
+1. Cutting diagram: one horizontal strip per bar, parts as coloured segments, the remainder grey (Altair is already
+   installed with Streamlit). Data prep first: segments with start/end positions per bar.
+2. Saw kerf (cut width) in the algorithms, the model and the tests.
+3. CSV export of the cutting plan (`st.download_button`).
+4. Optional: group identical bars ("3 × 3200 + 1900"); app tests with `streamlit.testing.v1.AppTest` (good for a Wednesday).
+
+---
+
+## 2026-10-26 — Session 18: Streamlit app, steps 1–2 (logged on 12.11)
+
+**Done**
+- `app.py` (`6947236`): title and description, stock length input, parts table (`st.data_editor`, dynamic rows) built
+  from `CONTROL_ORDER`, table rows → order dict, validation via `validate_order` with `st.error` + `st.stop()`.
+  Checked: 7000 mm → "Part 7000 mm is bigger than stock length 6000 mm"; empty table → "Empty order";
+  two rows of 1300 → quantities add up; empty cells are skipped.
+
+**Learned**
+- Streamlit reruns the whole script on every interaction; widgets return their current value.
+- Positional arguments are a trap: `st.number_input('…', 1, 10000, …)` silently set `max_value=10000`
+  (12 m bars are standard) — pass arguments by name.
+- `st.data_editor` returns data in the type it received (list of dicts); empty cells come as `None` (`is None`).
+- `while` repeats while the condition is true — with nothing changing inside it is an infinite loop; to skip an item
+  use `if …: continue` (continue belongs to the nearest loop).
+- A dict has keys, not `append`; `order["length"]` is the word "length", `order[length]` is the value of the variable;
+  `dict.get(key, 0)` for accumulation. A leftover variable from an earlier loop silently gave a stale value.
+- `try` / `except ValueError as e`: the message is built in one place (`validate_order`) — show `e` as is,
+  don't wrap it in another template.
+- The editor's auto-import struck again (`from unittest import skip`) — check `git diff` before committing.
+
+---
+
 ## 2026-10-26 — Session 17: optimizer safeguards, solver-time experiment, stage 4 closed
 
 **Done**
