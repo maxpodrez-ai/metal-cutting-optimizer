@@ -4,6 +4,34 @@
 
 ---
 
+## 2026-11-13 — Session 20: stage 6 started, step 6b (bar segments) in progress
+
+**Done**
+- Plan for stage 6: 6b data prep (segments with positions) → 6c Altair diagram → kerf → CSV.
+  The Altair pattern (`x="start:Q", x2="end:Q", y="bar:O"`, grey remainder via `alt.condition`) was checked headless.
+- Step 6b, first draft (not committed, work in progress): `cutting_plan.py` with `bar_segments(bars, stock_length)` →
+  list of dicts `{"bar", "start", "end", "length", "kind"}`, plus three tests in `test_cutting_plan.py`.
+- Review: **3 tests passed, but the function is wrong** — `end` starts from `stock_length`, so the first part of a bar
+  ends at 9200 instead of 3200. The tests did not catch it.
+
+**Learned**
+- Green tests prove nothing until they have been red at least once: a test that checks only `len(...)` or "some segment
+  starts at 0" lets a broken function through. Compare the whole result (`==` works on lists of dicts).
+- The control order has no bar filled exactly to 6000 (13a + 19b + 32c = 60 has no solution), so "a segment ends at
+  6000" was always the remainder — the broken part ends were never checked. Know which cases your test data covers.
+- Running position: `end` is computed from `start` (`start + part`), not accumulated separately.
+- `from app import …` in a test runs the whole Streamlit script and ties the test to a UI default — another IDE
+  auto-import. Use a constant in the test file.
+
+**Next time (Wed 18.11, light slot)**
+1. Fix the tests first, with the current function: test 1 and 2 compare the full expected list; test 3 checks the joints
+   per bar (first start = 0, each start = previous end, last end = stock length, `length == end - start`);
+   add test 4 (part lengths = the order). Run pytest — tests 1–3 must go **red**.
+2. Then fix `bar_segments` (`end = start + part`, `remainder` variable with `> 0`) → all green → commit.
+3. Step 6c: the Altair diagram in `app.py` (Thu 19.11).
+
+---
+
 ## 2026-11-12 — Session 19: metrics, GitHub, pilot deploy (stage 5 closed), cutting plan table
 
 **Done**
