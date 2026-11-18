@@ -4,6 +4,37 @@
 
 ---
 
+## 2026-11-18 — Session 21: step 6b done (bar segments + tests)
+
+**Done**
+- Step 6b: `cutting_plan.bar_segments(bars, stock_length)` → segments `{"bar", "start", "end", "length", "kind"}`
+  per bar, the remainder only when > 0. The function fix (`end` from 0, `remainder > 0`) came in with the auto-sync
+  commit `a50ed4a`; the tests in `f0e3de8`.
+- `test_cutting_plan.py`, 4 tests: two exact cases compared as whole lists (`[3200, 1900]` with a remainder,
+  `[3000, 3000]` without), the joints invariant on the control order (first start = 0, each start = previous end,
+  last end = stock length, `length == end - start`), and "no part lost" (part lengths = the order).
+  28 tests in total, all green.
+- Mutation check: with Friday's bug back (`end = stock_length`) 3 of 4 new tests fail; test 3 reports
+  `assert (7900 - 0) == 1900`.
+
+**Learned**
+- Assert directly where you check, not via flags: pytest then shows the failing values (`7900 - 0 == 1900`) instead
+  of `assert not 1`. Flag names also tend to invert their meaning (`correct_start = 1` meant "wrong").
+- Each test guards its own property: the "no part lost" test stays green with broken coordinates, and that is fine —
+  it would catch a missing part instead. Together the tests cover the function.
+- Filter by what you want (`kind == "part"`), not by what you exclude (`!= "remainder"`): a new kind (e.g. kerf)
+  would silently slip through the second form.
+- In a loop that compares neighbours, check the joint before `append`: the previous item is `[-1]`, no extra flag.
+
+**Next time (Thu 19.11, heavy slot)**
+1. Step 6c: the cutting diagram in `app.py` from `bar_segments` with Altair (one strip per bar, parts coloured,
+   remainder grey).
+2. Saw kerf: what changes in FFD, the CP-SAT model, `bar_segments` and the tests.
+3. Optional warm-up: one running position in `bar_segments` (drop the separate `end` accumulator) — a refactoring
+   under test protection.
+
+---
+
 ## 2026-11-13 — Session 20: stage 6 started, step 6b (bar segments) in progress
 
 **Done**
