@@ -23,6 +23,22 @@ def expand_order(order):
             parts.append(length)
     return parts
 
+def add_kerf(parts, stock_length, kerf):
+    added = []
+    stock_length += kerf
+    for part in parts:
+        added.append(part + kerf)
+    return added, stock_length
+
+def remove_kerf(bars, kerf):
+    removed = []
+    for bar in bars:
+        new_bar = []
+        for part in bar:
+            new_bar.append(part - kerf)
+        removed.append(new_bar)
+    return removed
+
 def collect_parts(bars):
     assembled = []
     for bar in bars:
