@@ -4,6 +4,44 @@
 
 ---
 
+## 2026-11-19 — Session 22: cutting diagram (6c) + saw kerf as an allowance
+
+**Done**
+- Warm-up (`2a5bdba`): `bar_segments` keeps one running position; `end = start + part`. 28 tests still green.
+- Step 6c (`92af4ff`): the cutting diagram in the app — Altair, one strip per bar, parts coloured by length, remainder
+  grey, black outlines (so 1300 + 1300 reads as two parts), tooltip with bar/length/kind/start/end. Checked in the browser.
+- Saw kerf (`d9bf0c6`), first on paper: n parts fit if `Σl + (n−1)·k ≤ L` (the cut after the last part only separates
+  the remainder). Proof that the allowance trick is exact: `Σ(l + k) ≤ L + k  ⇔  Σl + (n−1)·k ≤ L`.
+  So FFD and CP-SAT stay untouched: `greedy.add_kerf(parts, stock_length, kerf)` → `(parts + k, L + k)`,
+  `greedy.remove_kerf(bars, kerf)` → bars with real lengths.
+- 5 kerf tests in `test_greedy.py`: kerf 0 changes nothing; 3000 + 3000 needs 2 bars with k = 3 (1 with k = 0);
+  2000 + 3997 fits exactly on the boundary; a 6000 part needs no cut; round trip returns all real part lengths.
+  33 tests, all green.
+
+**Learned**
+- Altair is a grammar of graphics: data → mark → encoding (field → channel). Types: `:Q` scale, `:O` ordered
+  categories, `:N` categories without order.
+- `alt.condition` only paints a mark; the colour scale (and the legend) is still built from all values — the remainders
+  showed up in the legend. Fix: two layers (`transform_filter` + `+`), channels shared via a `base` chart.
+  A second `mark_bar()` replaces the first one, it does not add to it.
+- A list is passed to a function as the object itself (the original drawing, not a copy): `parts[i] += k` changed the
+  caller's order. An int is safe — `+=` rebinds the local name. Build a new list instead.
+- Nested lists: start with `[]`, create a new inner list inside the outer loop, append it when filled.
+- Test the property, not a coincidence: "the plan with kerf equals the plan without kerf" held on the control order
+  only by chance; the round trip (all real lengths come back) is the real property.
+- Test names must say what broke: `..._kerf0` / `..._kerf1` said nothing (and `kerf0` hid a kerf of 3).
+
+**Next time (Fri 20.11)**
+1. Kerf in the app: `st.number_input` for the kerf (min 0); run both FFD and `optimal_cut` through
+   `add_kerf → algorithm → remove_kerf` (maybe one helper for the chain — it repeats in every test too).
+   One test with `optimal_cut` (3000 + 3000, k = 3 → 2 bars).
+2. `bar_segments` with kerf: `"kerf"` segments between parts; update the joints test.
+   Bonus invariant: every bar satisfies `Σl + (n−1)·k ≤ L`.
+3. Small: in `test_add_remove_kerf` use `collect_parts` instead of the manual flatten.
+4. CSV export (`st.download_button`) — if time; otherwise Wed 25.11.
+
+---
+
 ## 2026-11-18 — Session 21: step 6b done (bar segments + tests)
 
 **Done**
