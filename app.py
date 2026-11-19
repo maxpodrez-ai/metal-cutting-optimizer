@@ -1,6 +1,8 @@
 import streamlit as st
 from greedy import validate_order, first_fit, expand_order, waste_stats
 from optimizer import optimal_cut
+import altair as alt
+from cutting_plan import bar_segments
 
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 st.title('Metal Cutting Optimizer')
@@ -41,3 +43,13 @@ if st.button('Calculate'):
         row = {'Bar': number, 'Parts, mm': ' + '.join(str(part) for part in bar), 'Used, mm': used, 'Remainder, mm': stock_length - used}
         opt_bars_list.append(row)
     st.dataframe(opt_bars_list, hide_index=True)
+    segments = bar_segments(optimal_bars, stock_length)
+    base = (alt.Chart(alt.Data(values=segments))
+             .encode(x=alt.X('start:Q', title='Position, mm'), x2='end:Q', y=alt.Y('bar:O', title='Bar'), tooltip=['bar:O', 'length:Q', 'kind:O', 'start:Q', 'end:Q']))
+    layer_part = (base.transform_filter(alt.datum.kind == 'part')
+                  .mark_bar(stroke='black', strokeWidth=1)
+                  .encode(color=alt.Color('length:N', title='Length, mm')))
+    layer_remainder = (base.transform_filter(alt.datum.kind == 'remainder')
+                       .mark_bar(color='lightgray', stroke='black', strokeWidth=1))
+    chart = layer_part + layer_remainder
+    st.altair_chart(chart)
