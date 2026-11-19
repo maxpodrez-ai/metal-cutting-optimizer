@@ -45,7 +45,9 @@ if st.button('Calculate'):
     st.dataframe(opt_bars_list, hide_index=True)
     segments = bar_segments(optimal_bars, stock_length)
     base = (alt.Chart(alt.Data(values=segments))
-             .encode(x=alt.X('start:Q', title='Position, mm'), x2='end:Q', y=alt.Y('bar:O', title='Bar'), tooltip=['bar:O', 'length:Q', 'kind:O', 'start:Q', 'end:Q']))
+             .encode(x=alt.X('start:Q', title='Position, mm'), x2='end:Q',
+                     y=alt.Y('bar:O', title='Bar'),
+                     tooltip=['bar:O', 'length:Q', 'kind:N', 'start:Q', 'end:Q']))
     layer_part = (base.transform_filter(alt.datum.kind == 'part')
                   .mark_bar(stroke='black', strokeWidth=1)
                   .encode(color=alt.Color('length:N', title='Length, mm')))
