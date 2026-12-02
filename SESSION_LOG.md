@@ -4,6 +4,44 @@
 
 ---
 
+## 2026-12-02 — Session 23: kerf in the app, `cut_with_kerf`, re-plan after a break
+
+**Done**
+- Back after a two-week break (no sessions 20.11–1.12). Re-plan: the public link stays on 4.12; stage 7 polishing
+  moves to the buffer week 16–18.12 (ROADMAP updated).
+- `greedy.first_fit_decreasing(parts, stock_length)` replaces the repeated `first_fit(sorted(..., reverse=True), ...)`
+  in the app, the optimizer, `compare.py`, `greedy.main` and the tests.
+- `greedy.cut_with_kerf(method, parts, stock_length, kerf)`: `add_kerf` → any algorithm → `remove_kerf`. Works for both
+  FFD and CP-SAT. Kerf tests simplified; a new test runs `optimal_cut` with kerf (3000 + 3000, k = 3 → 2 bars).
+  34 tests, all green (`c0fb5d3`).
+- App (`0191dc7`): "Saw kerf, mm" input (integer, default 3); both calculations go through `cut_with_kerf`.
+  Control order at k = 3: still 7 bars / 8.6 % / 6000 mm saved.
+
+**Learned**
+- Functions are objects: pass `first_fit_decreasing` (the program), not `first_fit_decreasing(...)` (the result).
+  `'list' object is not callable` means a result was passed where a function was expected.
+- The same interface (`parts, stock_length` → bars) makes algorithms interchangeable; extra parameters with defaults
+  (`time_limit`) do not get in the way.
+- `greedy.py` must not import `optimizer.py` (circular import). Test files mirror modules — this also localizes
+  failures: a broken OR-Tools does not turn the greedy tests red.
+- Do not reuse a parameter name for another quantity (`stock_length` → L + k inside the function).
+- `st.number_input` needs all numbers of one type (int vs float). CP-SAT is integer-only: a fractional kerf gives
+  `TypeError: Linear constraints only accept integer values`. Kerf in whole mm (scale ×10 if 0.1 mm is ever needed).
+- pytest does not cover `app.py`: the browser check was skipped, and the crash on start was caught by `AppTest`.
+- Same number of bars → same waste %: the chips just move from the remainder into the waste.
+- Commit a step before starting the next one (steps 1 and 2 ended up in one commit).
+
+**Next time (Thu 3.12, 3 h)**
+1. Kerf on the diagram and in the table: `bar_segments(bars, stock_length, kerf=0)` adds `"kerf"` segments between
+   parts and before the remainder; edge case — leftover smaller than the kerf. Update the joints test; kerf layer
+   on the chart; the Remainder column shows the usable piece.
+2. CSV export of the cutting plan (`st.download_button`).
+3. Smoke test of the app with `AppTest` (starts, Calculate runs without exceptions).
+4. Close stage 6 in ROADMAP. Fri 4.12: publication (decide on public CLAUDE.md / Russian SESSION_LOG, minimal README,
+   make the repo and the app public).
+
+---
+
 ## 2026-11-19 — Session 22: cutting diagram (6c) + saw kerf as an allowance
 
 **Done**
