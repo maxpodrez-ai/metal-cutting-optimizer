@@ -1,4 +1,4 @@
-from greedy import expand_order, first_fit, next_fit, lower_bound, validate_order, remainders, collect_parts, add_kerf, remove_kerf
+from greedy import expand_order, first_fit, next_fit, lower_bound, validate_order, remainders, collect_parts, add_kerf, remove_kerf, first_fit_decreasing, cut_with_kerf
 import pytest
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 
@@ -26,7 +26,7 @@ def test_first_fit_exact_fit():
 
 def test_ffd_control_example():
     parts = expand_order(CONTROL_ORDER)
-    bars = first_fit(sorted(parts, reverse=True), 6000)
+    bars = first_fit_decreasing(parts, 6000)
     remaining = remainders(bars, 6000)
     assert len(remaining) == 8
     assert sum(remaining) == 9600
@@ -61,7 +61,7 @@ def test_balance_next_fit():
 
 def test_balance_ffd():
     parts = expand_order(CONTROL_ORDER)
-    bars = first_fit(sorted(parts, reverse=True), 6000)
+    bars = first_fit_decreasing(parts, 6000)
     remaining = remainders(bars, 6000)
     parts_total = sum(parts)
     waste = sum(remaining)
@@ -107,7 +107,7 @@ def test_first_fit_keeps_all_parts():
 
 def test_ffd_keeps_all_parts():
     parts = expand_order(CONTROL_ORDER)
-    bars = first_fit(sorted(parts, reverse=True), 6000)
+    bars = first_fit_decreasing(parts, 6000)
     assembled = collect_parts(bars)
     assert sorted(assembled) == sorted(parts)
 
@@ -119,44 +119,36 @@ def test_next_fit_keeps_all_parts():
 
 def test_no_kerf():
     parts = expand_order(CONTROL_ORDER)
-    bars = first_fit(sorted(parts, reverse=True), 6000)
-    parts_kerf, stock_length_kerf = add_kerf(parts, 6000, 0)
-    bars_kerf = first_fit(sorted(parts_kerf, reverse=True), stock_length_kerf)
-    assert bars == remove_kerf(bars_kerf, 0)
+    bars = first_fit_decreasing(parts, 6000)
+    assert bars == cut_with_kerf(first_fit_decreasing, parts, 6000, 0)
 
 def test_kerf_two_halves_need_two_bars():
     parts = [3000, 3000]
     kerf3 = 3
     kerf0 = 0
     parts3, stock_length_kerf3 = add_kerf(parts, 6000, kerf3)
-    bars3 = first_fit(sorted(parts3, reverse=True), stock_length_kerf3)
+    bars3 = first_fit_decreasing(parts3, stock_length_kerf3)
     assert len(bars3) == 2
     parts0, stock_length_kerf0 = add_kerf(parts, 6000, kerf0)
-    bars0 = first_fit(sorted(parts0, reverse=True), stock_length_kerf0)
+    bars0 = first_fit_decreasing(parts0, stock_length_kerf0)
     assert len(bars0) == 1
 
 def test_kerf_exact_fit_on_boundary():
     kerf = 3
     parts = [2000, 3997]
     parts_kerf, stock_length_kerf = add_kerf(parts, 6000, kerf)
-    bars = first_fit(sorted(parts_kerf, reverse=True), stock_length_kerf)
+    bars = first_fit_decreasing(parts_kerf, stock_length_kerf)
     assert len(bars) == 1
 
 def test_kerf_full_length_part_needs_no_cut():
     kerf = 3
     parts = [6000]
     parts_kerf, stock_length_kerf = add_kerf(parts, 6000, kerf)
-    bars = first_fit(sorted(parts_kerf, reverse=True), stock_length_kerf)
+    bars = first_fit_decreasing(parts_kerf, stock_length_kerf)
     assert len(bars) == 1
 
 def test_add_remove_kerf():
     kerf = 3
     parts = expand_order(CONTROL_ORDER)
-    parts_kerf, stock_length_kerf = add_kerf(parts, 6000, kerf)
-    bars_kerf = first_fit(sorted(parts_kerf, reverse=True), stock_length_kerf)
-    bars_no_kerf = remove_kerf(bars_kerf, kerf)
-    parts_after_kerf = []
-    for bar in bars_no_kerf:
-        for part in bar:
-            parts_after_kerf.append(part)
-    assert sorted(parts_after_kerf) == sorted(parts)
+    bars_no_kerf = cut_with_kerf(first_fit_decreasing, parts, 6000, kerf)
+    assert sorted(collect_parts(bars_no_kerf)) == sorted(parts)

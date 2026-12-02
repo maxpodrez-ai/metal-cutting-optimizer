@@ -1,4 +1,4 @@
-from greedy import validate_order, expand_order, print_row, print_header, next_fit, first_fit, lower_bound, remainders
+from greedy import validate_order, expand_order, print_row, print_header, next_fit, first_fit, lower_bound, first_fit_decreasing
 from optimizer import optimal_cut
 
 ORDERS = {
@@ -17,7 +17,7 @@ def main():
         parts = expand_order(order)
         nf_bars = next_fit(parts, STOCK_LENGTH)
         ff_bars = first_fit(parts, STOCK_LENGTH)
-        ffd_bars = first_fit(sorted(parts, reverse=True), STOCK_LENGTH)
+        ffd_bars = first_fit_decreasing(parts, STOCK_LENGTH)
         optimal_bars = optimal_cut(parts, STOCK_LENGTH)
         lower = lower_bound(parts, STOCK_LENGTH)
         print(f'{name} ({len(parts)} parts)')

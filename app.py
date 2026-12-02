@@ -1,5 +1,5 @@
 import streamlit as st
-from greedy import validate_order, first_fit, expand_order, waste_stats
+from greedy import validate_order, expand_order, waste_stats, first_fit_decreasing
 from optimizer import optimal_cut
 import altair as alt
 from cutting_plan import bar_segments
@@ -29,7 +29,7 @@ except ValueError as e:
 
 if st.button('Calculate'):
     parts = expand_order(order)
-    ffd_bars = first_fit(sorted(parts, reverse=True), stock_length)
+    ffd_bars = first_fit_decreasing(parts, stock_length)
     optimal_bars = optimal_cut(parts, stock_length)
     waste_opt_mm, waste_opt_pct = waste_stats(optimal_bars, stock_length)
     waste_ffd_mm, waste_ffd_pct = waste_stats(ffd_bars, stock_length)

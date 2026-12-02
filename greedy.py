@@ -39,6 +39,11 @@ def remove_kerf(bars, kerf):
         removed.append(new_bar)
     return removed
 
+def cut_with_kerf(method, parts, stock_length, kerf):
+    added, stock_kerf = add_kerf(parts, stock_length, kerf)
+    bars_kerf = method(added, stock_kerf)
+    return remove_kerf(bars_kerf, kerf)
+
 def collect_parts(bars):
     assembled = []
     for bar in bars:
@@ -60,6 +65,9 @@ def first_fit(parts, stock_length):
         if not found:
             bars.append([part])
     return bars
+
+def first_fit_decreasing(parts, stock_length):
+    return first_fit(sorted(parts, reverse=True), stock_length)
 
 def remainders(bars, stock_length):
     remainder = []
@@ -96,7 +104,7 @@ def main():
     print_header()
     print_row('Next Fit:',next_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
     print_row('First Fit:',first_fit(parts, STOCK_LENGTH), STOCK_LENGTH)
-    print_row('FFD:',first_fit(sorted(parts, reverse=True), STOCK_LENGTH), STOCK_LENGTH)
+    print_row('FFD:',first_fit_decreasing(parts, STOCK_LENGTH), STOCK_LENGTH)
     print("="*38)
     print(f'Lower bound: {lower_bound(parts, STOCK_LENGTH):>3}')
 

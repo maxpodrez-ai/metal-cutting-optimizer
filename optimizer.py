@@ -1,11 +1,11 @@
-from greedy import first_fit, expand_order, remainders
+from greedy import expand_order, remainders, first_fit_decreasing
 from ortools.sat.python import cp_model
 
 STOCK_LENGTH = 6000
 ORDER = {1300:6, 1900: 6, 3200: 6}
 
 def optimal_cut(parts, stock_length, time_limit=10, symmetry_breaking=False):
-    ffd_bars = first_fit(sorted(parts, reverse = True), stock_length)
+    ffd_bars = first_fit_decreasing(parts, stock_length)
     m = len(ffd_bars)
     n = len(parts)
     model = cp_model.CpModel()
