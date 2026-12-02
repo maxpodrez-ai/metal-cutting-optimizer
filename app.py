@@ -1,5 +1,5 @@
 import streamlit as st
-from greedy import validate_order, expand_order, waste_stats, first_fit_decreasing
+from greedy import validate_order, expand_order, waste_stats, first_fit_decreasing, cut_with_kerf
 from optimizer import optimal_cut
 import altair as alt
 from cutting_plan import bar_segments
@@ -11,6 +11,7 @@ initial_rows = []
 for length, quantity in CONTROL_ORDER.items():
     initial_rows.append({'length': length, 'quantity': quantity})
 stock_length = st.number_input(label='Stock length, mm', min_value=1, step=100, value=6000)
+kerf = st.number_input(label='Saw kerf, mm', min_value=0, step=1, value=3)
 rows = st.data_editor(initial_rows, num_rows="dynamic")
 order = {}
 
@@ -29,8 +30,8 @@ except ValueError as e:
 
 if st.button('Calculate'):
     parts = expand_order(order)
-    ffd_bars = first_fit_decreasing(parts, stock_length)
-    optimal_bars = optimal_cut(parts, stock_length)
+    ffd_bars = cut_with_kerf(first_fit_decreasing, parts, stock_length, kerf)
+    optimal_bars = cut_with_kerf(optimal_cut, parts, stock_length, kerf)
     waste_opt_mm, waste_opt_pct = waste_stats(optimal_bars, stock_length)
     waste_ffd_mm, waste_ffd_pct = waste_stats(ffd_bars, stock_length)
     col1, col2, col3 = st.columns(3)
