@@ -4,6 +4,53 @@
 
 ---
 
+## 2026-12-03 — Session 24: kerf segments, app smoke tests, CSV export — stage 6 closed
+
+**Done**
+- `bar_segments(bars, stock_length, kerf=0)` (`698050b`): one rule — after each part the saw cuts if metal is left,
+  but no more than what is left (`min`). Kerf segments get `"kind": "kerf"`; the remainder comes from the running
+  position. Tests were written first from hand-drawn cases (k = 3): `[3200, 1900]` → remainder 5106–6000 (894);
+  `[2000, 3997]` → no remainder, no last cut; `[5998]` → a 2 mm kerf, no remainder; plus the joints invariant
+  with kerf on the control order (shared helper `check_joints`).
+- App (`eed259d`): kerf layer on the chart; the plan table is built from the same segments, and every row balances
+  again: Used + Kerf + Remainder = 6000 (e.g. 5800 + 9 + 191).
+- `test_app.py` (`5ea98b1`): two AppTest smoke tests — the app starts without errors; Calculate on the control order
+  gives 7 bars. Mutation check: with `step=0.1` back in the kerf input both go red, and the first one names the error
+  and line 14.
+- CSV export (`942048d`): the segments map as `cutting_plan.csv`, `;` separator for European Excel,
+  `on_click="ignore"`. 40 tests, all green. **Stage 6 closed on 3.12.**
+
+**Learned**
+- Tests first, from a hand calculation. A test whose input does not match its expected result stays red even with a
+  correct function (false red) — when a test fails, check the test first.
+- An invariant test (joints) passes before the feature exists: it guards against breakage; the exact cases prove the
+  feature.
+- pytest collects every function named `test_*` and treats its parameters as fixtures → name helpers `check_*`.
+- `min(a, b)` replaces an if/else whose branches differ only in a value.
+- One source of truth: the table, the chart and the CSV are all built from `segments`.
+- Reusing a name inside a loop (`kerf = 0`) silently overwrites the input value — name accumulators by meaning
+  (`kerf_total`). Many kerf segments per bar → `+=`; one remainder → `=`.
+- Waste % = 1 − material utilization: chips + remainders. Kerf moves metal from the remainder into chips; the same
+  number of bars gives the same waste %.
+- AppTest is a test bench: run the script headless, click, read the elements. A bare expression (`at.exception`)
+  checks nothing — only `assert` does; a file without `test_` functions gives "collected 0 items".
+- PEP 8: `not seq` for an empty sequence; explicit comparison for numbers (`kerf > 0`).
+- `st.download_button` reruns the script by default, and the Calculate results vanish → `on_click="ignore"`.
+- Excel with German or Russian settings expects `;` in a CSV.
+
+**Next time (Fri 4.12) — publication**
+1. `requirements.txt`: pin the direct imports `altair` and `pandas` (then update the venv on the second machine).
+2. Decide what stays public: the "Кто я" section of `CLAUDE.md`, the Russian `SESSION_LOG` entries; re-check the
+   history for personal data.
+3. Minimal README: what the app does, the link, how to run it and the tests locally.
+4. Make the GitHub repo public, then the Streamlit app; open the link in a private browser window.
+
+Polishing list for the buffer week (16–18.12), in addition to ROADMAP: a `help` text on the Waste metric (it includes
+chips); the name `greedy.remainders` (gross leftover, chips included) vs the remainder after the last kerf; CSV column
+headers for the shop (`Start mm`, …).
+
+---
+
 ## 2026-12-02 — Session 23: kerf in the app, `cut_with_kerf`, re-plan after a break
 
 **Done**
