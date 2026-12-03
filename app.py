@@ -39,12 +39,20 @@ if st.button('Calculate'):
     col2.metric('Waste, %', f'{waste_opt_pct:.1f}', delta=f'{waste_opt_pct - waste_ffd_pct:.1f}', delta_color='inverse')
     col3.metric('Saved metal, mm', waste_ffd_mm - waste_opt_mm)
     opt_bars_list = []
+    segments = bar_segments(optimal_bars, stock_length, kerf)
     for number, bar in enumerate(optimal_bars, start=1):
         used = sum(bar)
-        row = {'Bar': number, 'Parts, mm': ' + '.join(str(part) for part in bar), 'Used, mm': used, 'Remainder, mm': stock_length - used}
+        remainder = 0
+        kerf_total = 0
+        for segment in segments:
+            if segment['bar'] == number and segment['kind'] == 'remainder':
+                remainder = segment['length']
+            if segment['bar'] == number and segment['kind'] == 'kerf':
+                kerf_total += segment['length']
+        row = {'Bar': number, 'Parts, mm': ' + '.join(str(part) for part in bar),
+               'Used, mm': used, 'Kerf, mm': kerf_total, 'Remainder, mm': remainder}
         opt_bars_list.append(row)
     st.dataframe(opt_bars_list, hide_index=True)
-    segments = bar_segments(optimal_bars, stock_length)
     base = (alt.Chart(alt.Data(values=segments))
              .encode(x=alt.X('start:Q', title='Position, mm'), x2='end:Q',
                      y=alt.Y('bar:O', title='Bar'),
@@ -54,5 +62,7 @@ if st.button('Calculate'):
                   .encode(color=alt.Color('length:N', title='Length, mm')))
     layer_remainder = (base.transform_filter(alt.datum.kind == 'remainder')
                        .mark_bar(color='lightgray', stroke='black', strokeWidth=1))
-    chart = layer_part + layer_remainder
+    layer_kerf = (base.transform_filter(alt.datum.kind == 'kerf')
+                  .mark_bar(color='dimgray', stroke='black', strokeWidth=1))
+    chart = layer_part + layer_remainder + layer_kerf
     st.altair_chart(chart)
