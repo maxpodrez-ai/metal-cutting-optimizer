@@ -3,6 +3,7 @@ from greedy import validate_order, expand_order, waste_stats, first_fit_decreasi
 from optimizer import optimal_cut
 import altair as alt
 from cutting_plan import bar_segments
+import pandas as pd
 
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 st.title('Metal Cutting Optimizer')
@@ -66,3 +67,5 @@ if st.button('Calculate'):
                   .mark_bar(color='dimgray', stroke='black', strokeWidth=1))
     chart = layer_part + layer_remainder + layer_kerf
     st.altair_chart(chart)
+    st.download_button(label='Download cutting plan (CSV)', data=pd.DataFrame(segments).to_csv(index=False, sep=';'),
+                       file_name='cutting_plan.csv', mime='text/csv', on_click='ignore')
