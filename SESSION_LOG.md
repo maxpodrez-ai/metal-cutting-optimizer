@@ -4,6 +4,37 @@
 
 ---
 
+## 2026-12-04 — Session 25: publication — the repo and the app are public
+
+**Done**
+- Privacy check before going public: the tracked files and every revision in the git history were scanned. Only the
+  GitHub account name and the noreply email; no personal data.
+- Decisions: `CLAUDE.md` stays public, its "Кто я" section rewritten neutrally in English ("About me"); the Russian
+  `SESSION_LOG` entries are published as they are, a translation is planned for the buffer week.
+- `requirements.txt`: the direct imports are pinned too — `altair==6.3.0`, `pandas==3.0.6`.
+- README rewritten for publication: live link, features, an example with numbers (FFD 8 bars / 20.0 % waste vs.
+  optimal 7 bars / 8.6 %), the model, why the kerf allowance is exact, how to run the app and the tests, file structure.
+- The GitHub repo and the Streamlit app are public. Checked from outside, without signing in: the GitHub page shows
+  "Public" and the API `private=false`, the last commit is `97ce34d`; the app opens and calculates 7 / 8.6 % / 6000 mm.
+  **Stage 7 milestone reached: public link on 4.12.**
+
+**Learned**
+- Git history is public too: whatever was ever committed stays visible after the repo goes public, so the scan has to
+  cover all revisions (`git grep` over `git rev-list --all`), not only the current files.
+- GitHub answers 404, not 403, for a private repo you cannot see — "not found" can mean "not allowed".
+- Check visibility from outside (API without a token, a browser without a login): a screenshot of a settings page
+  can belong to another repo — Danger Zone looks the same everywhere.
+- A change in `requirements.txt` makes Streamlit Cloud rebuild the environment; pinning the direct imports keeps the
+  build reproducible.
+
+**Next time (Wed 9.12 — stage 8, the case)**
+1. GitHub "About": the app link as Website (if not done yet) and topics.
+2. README: a results section (the comparison table from `compare.py`) and a GIF of the app.
+3. LinkedIn post: the user writes the draft, then review.
+4. Buffer week (16–18.12): the polishing list in ROADMAP + translating the early log entries and the roadmap.
+
+---
+
 ## 2026-12-03 — Session 24: kerf segments, app smoke tests, CSV export — stage 6 closed
 
 **Done**
