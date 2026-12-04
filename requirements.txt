@@ -1,2 +1,4 @@
+altair==6.3.0
 ortools==9.15.6755
+pandas==3.0.6
 streamlit==1.64.0
