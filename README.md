@@ -25,7 +25,6 @@ FFD needs 8 bars (20.0 % waste), the optimal plan needs 7 (8.6 %). One bar, 6000
 
 - Conditions: bar length - 6000 mm, no kerf
 - We used the control order of parts 1300 mm, 1900 mm and 3200 mm, 6 items each, three mixed orders (A–C) and a small edge case
-- 
 
 | Order | Parts | Next Fit | First Fit | FFD | Optimal | Lower bound |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +34,7 @@ FFD needs 8 bars (20.0 % waste), the optimal plan needs 7 (8.6 %). One bar, 6000
 | C | 14 | 7 | 7 | 6 | 5 | 5 |
 | Small | 3 | 3 | 2 | 2 | 2 | 2 |
 
-- Summary: The optimal plan (OR-Tools) reaches the lower bound in every order. A shop should use that plan to minimize a waste and the number of bars. Compared with FFD, it saves one bar (6000 mm of metal) in 4 of the 5 orders.
+- Summary: The optimal plan (OR-Tools) reaches the lower bound in every order. A shop should use that plan to minimize waste and the number of bars. Compared with FFD, it saves one bar (6000 mm of metal) in 4 of the 5 orders.
 - To reproduce: `.venv\Scripts\python.exe compare.py`
 
 
