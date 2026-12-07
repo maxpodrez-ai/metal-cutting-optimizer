@@ -4,6 +4,30 @@
 
 ---
 
+## 2026-12-07 — Session 26: stage 8 started — GitHub About, Results in the README
+
+**Done**
+- GitHub "About": the app link as Website and 7 topics (`cutting-stock`, `optimization`, `or-tools`, `cp-sat`, …).
+- `compare.py` (`ca06694`) prints the summary as a Markdown table, so the numbers in the README are reproducible.
+- README (`f250bca`): a Results section — 5 orders, 6000 mm bars, no kerf; the optimal plan reaches the lower bound
+  in every order and saves one bar (6000 mm of metal) compared with FFD in 4 of 5 orders.
+  Two leftovers (an empty bullet, "a waste") fixed afterwards.
+
+**Learned**
+- A Markdown table is a block of its own: it needs an empty line before and after, and it cannot continue a list
+  item — otherwise GitHub shows the pipes as plain text. The GitHub Markdown API renders a snippet for a quick check.
+- An f-string needs braces only to insert a value; `f"{'Order'}"` is just `"Order"`.
+- If the optimum equals the lower bound, it is proven optimal — no plan can use fewer bars.
+- English: "part", not "detail"; no "most optimal"; "waste" is uncountable (no "a"); "and" only before the last item
+  of a list; a concrete number convinces more than advice.
+
+**Next time (Wed 9.12)**
+1. A screenshot or GIF of the app in the README.
+2. LinkedIn post: the user writes the draft, then review.
+3. Optional README touch: in Results, the fact first (saves one bar in 4 of 5 orders), the advice second.
+
+---
+
 ## 2026-12-04 — Session 25: publication — the repo and the app are public
 
 **Done**
