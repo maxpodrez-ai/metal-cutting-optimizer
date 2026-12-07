@@ -31,9 +31,10 @@ def main():
         print()
         summary.append([name, len(parts), len(nf_bars), len(ff_bars), len(ffd_bars), len(optimal_bars), lower])
 
-    print(f"{'Order':<8} {'Parts':>5} {'NF':>3} {'FF':>3} {'FFD':>3} {'Opt':>3} {'LB':>3}")
+    print("| Order | Parts | Next Fit | First Fit | FFD | Optimal | Lower bound |")
+    print("| --- | --- | --- | --- | --- | --- | --- |")
     for name, n_parts, nf, ff, ffd, opt, lb in summary:
-        print(f"{name:<8} {n_parts:>5} {nf:>3} {ff:>3} {ffd:>3} {opt:>3} {lb:>3}")
+        print(f"| {name} | {n_parts} | {nf} | {ff} | {ffd} | {opt} | {lb} |")
 
 
 if __name__ == '__main__':
