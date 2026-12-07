@@ -21,6 +21,24 @@ leaves many offcuts; in serial production this adds up to real money in wasted m
 Example — the control order 6 × 1300, 6 × 1900 and 6 × 3200 mm from 6000 mm bars, kerf 3 mm:
 FFD needs 8 bars (20.0 % waste), the optimal plan needs 7 (8.6 %). One bar, 6000 mm of metal, saved.
 
+## Results
+
+- Conditions: bar length - 6000 mm, no kerf
+- We used the control order of parts 1300 mm, 1900 mm and 3200 mm, 6 items each, three mixed orders (A–C) and a small edge case
+- 
+
+| Order | Parts | Next Fit | First Fit | FFD | Optimal | Lower bound |
+| --- | --- | --- | --- | --- | --- | --- |
+| Control | 18 | 10 | 10 | 8 | 7 | 7 |
+| A | 17 | 10 | 9 | 8 | 7 | 7 |
+| B | 15 | 8 | 8 | 7 | 6 | 6 |
+| C | 14 | 7 | 7 | 6 | 5 | 5 |
+| Small | 3 | 3 | 2 | 2 | 2 | 2 |
+
+- Summary: The optimal plan (OR-Tools) reaches the lower bound in every order. A shop should use that plan to minimize a waste and the number of bars. Compared with FFD, it saves one bar (6000 mm of metal) in 4 of the 5 orders.
+- To reproduce: `.venv\Scripts\python.exe compare.py`
+
+
 ## How it works
 
 - **Model.** Binary variables `x[i][j]` (part *i* is cut from bar *j*) and `y[j]` (bar *j* is used).
