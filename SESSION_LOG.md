@@ -4,6 +4,37 @@
 
 ---
 
+## 2026-12-09 — Session 27: stage 8 — app screenshot in the README, LinkedIn post
+
+**Done**
+- `greedy.py` (`5563634`): the last two Russian comments translated; no Russian left in the code.
+- README: an app screenshot under the live demo link (`docs/app.png`: order input, metrics vs. FFD, table and diagram).
+  A PNG instead of a GIF: nothing to install. Three commits (`7a1146c`, `a114276`, `1ff5f9b`): the first two changed
+  only the README and pointed to a file that was not in git; checked on GitHub after the push.
+- LinkedIn post: two drafts by the user, reviewed — problem, solution, result (8 → 7 bars on the sample order with
+  3 mm kerf; one bar saved in 4 of 5 test orders without kerf), links. A landscape crop of the screenshot for the feed
+  (metrics, table, diagram); it stays out of the repo.
+
+**Learned**
+- An image in the README is a file of its own: the path may work locally while the file is still untracked (`??`).
+  Commit both, then check the page on GitHub after the push.
+- Markdown image: `![alt text](path)`, the path relative to the README; the alt text says what the image shows.
+- PEP 8: two spaces before an inline `#` comment, one after it.
+- LinkedIn does not render Markdown: plain URLs, each on its own line. Tall images get cropped in the feed, so the post
+  needs a landscape crop. Links stay in the body; 2–3 specific hashtags at most.
+- `.git/info/exclude` ignores a file on this machine only, without changing `.gitignore`.
+- English: "stock bar length", not "length of bars from stock"; a noun used as an adjective stays singular
+  ("part length"); "cut the parts of an order", not "cut an order"; "with as little waste as possible", not
+  "with less waste" (less than what?); keep numbers in one style within a paragraph.
+
+**Next time (Thu 10.12)**
+1. LinkedIn profile: the project in Featured and Projects, the skills actually used (Python, OR-Tools, Streamlit,
+   pytest, Git). The user edits the profile; review of Headline/About on request.
+2. Optional README touch: in Results, the fact first (one bar saved in 4 of 5 orders), the advice second.
+3. Stage 8 wrap-up: a final look at the code and the README as a recruiter would see them.
+
+---
+
 ## 2026-12-07 — Session 26: stage 8 started — GitHub About, Results in the README
 
 **Done**
