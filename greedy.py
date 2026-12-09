@@ -1,7 +1,7 @@
 import math
 
-STOCK_LENGTH = 6000 # длина заготовки, мм
-ORDER = {1300: 6, 1900: 6, 3200: 6} #длина детали, мм: количество
+STOCK_LENGTH = 6000 # stock bar length, mm
+ORDER = {1300: 6, 1900: 6, 3200: 6} # length of parts, mm: quantity
 
 def validate_order(order, stock_length):
     if stock_length <= 0:
