@@ -2,6 +2,8 @@
 
 **Live demo:** https://metal-cutting-optimizer.streamlit.app/
 
+![App screenshot: order input, metrics vs. FFD, cutting plan table and diagram](app.png)
+
 A web app that plans how to cut parts from standard-length bars or pipes with as little waste as possible,
 and shows how much metal it saves compared with a simple greedy plan.
 
