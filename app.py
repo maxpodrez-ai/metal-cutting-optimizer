@@ -1,9 +1,9 @@
+import altair as alt
+import pandas as pd
 import streamlit as st
+from cutting_plan import bar_segments
 from greedy import validate_order, expand_order, waste_stats, first_fit_decreasing, cut_with_kerf
 from optimizer import optimal_cut
-import altair as alt
-from cutting_plan import bar_segments
-import pandas as pd
 
 CONTROL_ORDER = {1300: 6, 1900: 6, 3200: 6}
 st.title('Metal Cutting Optimizer')
@@ -13,20 +13,20 @@ for length, quantity in CONTROL_ORDER.items():
     initial_rows.append({'length': length, 'quantity': quantity})
 stock_length = st.number_input(label='Stock length, mm', min_value=1, step=100, value=6000)
 kerf = st.number_input(label='Saw kerf, mm', min_value=0, step=1, value=3)
-rows = st.data_editor(initial_rows, num_rows="dynamic")
+rows = st.data_editor(initial_rows, num_rows='dynamic')
 order = {}
 
 for row in rows:
-    if row["length"] is None or row["quantity"] is None:
+    if row['length'] is None or row['quantity'] is None:
         continue
-    length = row["length"]
-    quantity = row["quantity"]
+    length = row['length']
+    quantity = row['quantity']
     order[length] = order.get(length, 0) + quantity
 
 try:
     validate_order(order, stock_length)
 except ValueError as e:
-    st.error(f'{e}')
+    st.error(e)
     st.stop()
 
 if st.button('Calculate'):
