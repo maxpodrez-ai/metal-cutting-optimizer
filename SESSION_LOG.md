@@ -4,6 +4,50 @@
 
 ---
 
+## 2026-12-11 — Session 29: polishing — a row deletion hint and a Waste tooltip
+
+**Done**
+- `app.py` (`e88ccb5`): under the order table, `st.caption` explains how to delete a row; the Waste metric got
+  `help=` — remainders plus metal lost in saw cuts, as a share of all bars used. Two items from the buffer-week
+  polishing list done early.
+- Step 2, a "Reset to example" button, explained but not started: the session stopped after step 1.
+
+**Learned**
+- `st.caption` shows small grey text; `help=` on a widget or metric adds a "?" icon with a tooltip.
+- Code order should match screen order: the hint goes right after `st.data_editor`, even though a loop in between
+  draws nothing.
+- English: "to its left", not "on a left"; "the trash icon" (Streamlit), not "Recycle Bin" (Windows); no "please"
+  in interface hints; a tooltip is read on its own, so it needs a full sentence, not "is a sum of …".
+
+**Next time (Wed 16.12)**
+1. "Reset to example" button: a counter in `st.session_state`, the counter in the `key=` of `st.data_editor`,
+   a callback passed to `on_click`. Then run the tests: `test_app.py` finds Calculate as `at.button[0]` — a new button
+   above it shifts the index (give Calculate a `key` and find it by key).
+2. CSV export with column headers a shop can read.
+
+---
+
+## 2026-12-10 — Session 28: stage 8 closed — code clean-up, MIT license, LinkedIn profile
+
+**Done**
+- `app.py` (`cbd07f3`): imports grouped as PEP 8 says (third-party, then local, alphabetical), one quote style.
+- README (`eb0dc54`): Results summary rewritten — the fact first (one bar saved in 4 of 5 orders, lower bound
+  in every order), the advice to the shop second.
+- `LICENSE` (`dadcf99`): MIT.
+- LinkedIn profile checked against the repo: About said 33 tests and "a public demo is next" (now 40 tests, live
+  app); the old "Stage 4" post in Featured replaced with the new one; cities aligned between headline and About.
+- Stage 8 closed a day early: README with results, screenshot and demo link, the post, clean code, all tests green.
+
+**Learned**
+- A repo without a license is "all rights reserved"; MIT lets others reuse the code if they keep the copyright notice.
+- `st.error` turns its argument into a string itself; `str(e)` is more explicit.
+- A profile goes stale faster than code: after each milestone, check that the numbers in About and Projects match.
+- English: two verbs joined by "and" share one subject ("a shop should use that plan …, and reaches" made the shop
+  reach the lower bound); "more than 280+" says "more" twice; a commit message says what changed ("Tidy up imports
+  in app.py", not "Clean-up").
+
+---
+
 ## 2026-12-09 — Session 27: stage 8 — app screenshot in the README, LinkedIn post
 
 **Done**
