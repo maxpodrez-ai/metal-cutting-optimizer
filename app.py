@@ -14,6 +14,7 @@ for length, quantity in CONTROL_ORDER.items():
 stock_length = st.number_input(label='Stock length, mm', min_value=1, step=100, value=6000)
 kerf = st.number_input(label='Saw kerf, mm', min_value=0, step=1, value=3)
 rows = st.data_editor(initial_rows, num_rows='dynamic')
+st.caption('To delete a row, click the empty cell to its left, then the trash icon above the table.')
 order = {}
 
 for row in rows:
@@ -37,7 +38,8 @@ if st.button('Calculate'):
     waste_ffd_mm, waste_ffd_pct = waste_stats(ffd_bars, stock_length)
     col1, col2, col3 = st.columns(3)
     col1.metric('Bars', len(optimal_bars), delta=len(optimal_bars) - len(ffd_bars), delta_color='inverse')
-    col2.metric('Waste, %', f'{waste_opt_pct:.1f}', delta=f'{waste_opt_pct - waste_ffd_pct:.1f}', delta_color='inverse')
+    col2.metric('Waste, %', f'{waste_opt_pct:.1f}', delta=f'{waste_opt_pct - waste_ffd_pct:.1f}',
+                delta_color='inverse', help='Remainders plus metal lost in saw cuts (kerf), as a share of all bars used.')
     col3.metric('Saved metal, mm', waste_ffd_mm - waste_opt_mm)
     opt_bars_list = []
     segments = bar_segments(optimal_bars, stock_length, kerf)
